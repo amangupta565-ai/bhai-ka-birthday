@@ -1,0 +1,636 @@
+
+/* ===============================
+   THE LOST TREASURE
+   VIBHAN CHAURSIYA EDITION
+================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --gold: #e9c47e;
+  --gold-dark: #b9873d;
+  --text: #f5ead0;
+  --muted: #c2c6b9;
+  --green: #10251c;
+  --panel: rgba(8, 22, 16, 0.94);
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top, #294936, transparent 60%),
+    linear-gradient(135deg, #07130f, #10251c, #080f0d);
+
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow-x: hidden;
+  padding: 25px 15px;
+}
+
+/* BACKGROUND STARS */
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.25;
+
+  background-image:
+    radial-gradient(#f5d88c 1px, transparent 1px);
+
+  background-size: 45px 45px;
+
+  animation: starMove 25s linear infinite;
+}
+
+@keyframes starMove {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 180px 180px;
+  }
+}
+
+/* AMBIENT LIGHTS */
+
+.ambient {
+  position: fixed;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  opacity: 0.12;
+}
+
+.ambient-one {
+  background: #d6a64b;
+  top: 5%;
+  left: -100px;
+}
+
+.ambient-two {
+  background: #258b62;
+  bottom: 5%;
+  right: -100px;
+}
+
+/* MAIN CONTAINER */
+
+.game-container {
+  width: 100%;
+  max-width: 680px;
+  min-height: 590px;
+
+  padding: 45px 35px;
+
+  border: 1px solid rgba(218, 174, 91, 0.35);
+  border-radius: 20px;
+
+  background: var(--panel);
+
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.5);
+
+  position: relative;
+  z-index: 1;
+
+  text-align: center;
+}
+
+/* SCREEN MANAGEMENT */
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+  animation: cinematicEnter 0.85s ease both;
+}
+
+@keyframes cinematicEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(25px);
+    filter: blur(5px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* WELCOME SCREEN */
+
+.compass {
+  font-size: 65px;
+  color: var(--gold);
+  margin-bottom: 20px;
+  animation: rotate 12s linear infinite;
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.eyebrow {
+  color: #d8b66f;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(38px, 8vw, 64px);
+  line-height: 1.2;
+  letter-spacing: 3px;
+}
+
+h1 span,
+h2 {
+  color: var(--gold);
+}
+
+.intro {
+  color: var(--muted);
+  max-width: 440px;
+  margin: 25px auto;
+  line-height: 1.9;
+  font-size: 14px;
+  white-space: pre-line;
+}
+
+.scroll-message {
+  margin: 40px 0 25px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #b5a078;
+}
+
+.small-note {
+  margin-top: 22px;
+  color: #879185;
+  font-size: 11px;
+}
+
+/* BUTTONS */
+
+.main-btn {
+  background: linear-gradient(
+    135deg,
+    var(--gold),
+    var(--gold-dark)
+  );
+
+  border: none;
+  padding: 16px 28px;
+
+  color: #172015;
+
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1px;
+
+  border-radius: 5px;
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.main-btn:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 8px 25px rgba(218, 174, 91, 0.3);
+}
+
+.main-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* GAME SCREEN */
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #d6b36c;
+}
+
+.player-name {
+  color: #d9b878;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin: 18px 0;
+}
+
+/* PROGRESS BAR */
+
+.progress-track {
+  width: 100%;
+  height: 5px;
+
+  background: #29352b;
+
+  margin: 18px 0 35px;
+
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#progressBar {
+  width: 0%;
+  height: 100%;
+
+  background: var(--gold);
+
+  border-radius: 10px;
+
+  transition: width 0.5s;
+}
+
+/* PUZZLE */
+
+.map-icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 29px;
+  margin: 15px 0 25px;
+}
+
+.puzzle-card {
+  background: rgba(224, 188, 119, 0.07);
+
+  border: 1px solid rgba(224, 188, 119, 0.25);
+
+  padding: 28px 22px;
+
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+
+.riddle-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #e5bd73;
+}
+
+#riddleText {
+  font-family: 'Cinzel', serif;
+  font-size: 17px;
+  line-height: 2;
+  margin-top: 18px;
+}
+
+/* ANSWER INPUT */
+
+.answer-area {
+  text-align: left;
+}
+
+.answer-area label {
+  display: block;
+
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #d9b878;
+
+  margin-bottom: 12px;
+}
+
+.answer-area input {
+  width: 100%;
+  padding: 16px;
+
+  background: #13251b;
+
+  border: 1px solid #506447;
+  border-radius: 5px;
+
+  color: white;
+  outline: none;
+
+  font-family: inherit;
+  margin-bottom: 15px;
+
+  transition: 0.3s;
+}
+
+.answer-area input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 12px rgba(233, 196, 126, 0.15);
+}
+
+.answer-area .main-btn {
+  width: 100%;
+}
+
+#feedback {
+  font-size: 13px;
+  margin-top: 14px;
+  min-height: 22px;
+}
+
+/* WRONG ANSWER SHAKE */
+
+.wrong {
+  animation: shake 0.35s;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-6px);
+  }
+
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+/* HINTS */
+
+.hint-btn {
+  background: transparent;
+  color: #d7b878;
+
+  border: none;
+  cursor: pointer;
+
+  margin-top: 20px;
+
+  font-family: inherit;
+}
+
+#hintText {
+  color: #c4cbb8;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+/* LEVEL DOTS */
+
+.level-dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 35px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+  background: #344035;
+}
+
+.dot.current,
+.dot.done {
+  background: var(--gold);
+
+  box-shadow:
+    0 0 10px var(--gold);
+}
+
+/* TREASURE CHEST */
+
+.chest-wrapper {
+  position: relative;
+
+  width: 180px;
+  height: 180px;
+
+  margin: 30px auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chest {
+  font-size: 100px;
+
+  position: relative;
+  z-index: 2;
+
+  animation: chestFloat 2s ease-in-out infinite;
+
+  filter: drop-shadow(0 0 15px #d9a441);
+}
+
+@keyframes chestFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+
+  50% {
+    transform: translateY(-14px) rotate(3deg);
+  }
+}
+
+.chest-glow {
+  position: absolute;
+
+  width: 130px;
+  height: 130px;
+
+  background: #e9b84d;
+
+  filter: blur(65px);
+
+  opacity: 0.35;
+  border-radius: 50%;
+
+  animation: glowPulse 2s infinite alternate;
+}
+
+@keyframes glowPulse {
+  from {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 0.7;
+    transform: scale(1.3);
+  }
+}
+
+/* CHEST OPENING */
+
+.chest-wrapper.opening .chest {
+  animation: chestOpen 1.5s ease forwards;
+}
+
+.chest-wrapper.opening .chest-glow {
+  animation: chestExplosion 1.5s ease forwards;
+}
+
+@keyframes chestOpen {
+  0% {
+    transform: scale(1);
+  }
+
+  35% {
+    transform: scale(1.3) rotate(-8deg);
+  }
+
+  65% {
+    transform: scale(1.6) rotate(8deg);
+  }
+
+  100% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+}
+
+@keyframes chestExplosion {
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+/* FINAL CELEBRATION */
+
+.fireworks {
+  font-size: 35px;
+  margin: 15px 0 25px;
+
+  animation: celebration 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes celebration {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.15);
+  }
+}
+
+/* VIDEO */
+
+.video-container {
+  margin: 25px 0;
+
+  border: 1px solid #d5b06b;
+  border-radius: 12px;
+
+  overflow: hidden;
+  background: #000;
+
+  box-shadow:
+    0 0 35px rgba(218, 174, 91, 0.2);
+}
+
+.video-container video {
+  display: block;
+  width: 100%;
+}
+
+/* ROAST MESSAGE */
+
+.roast-card {
+  background: linear-gradient(
+    145deg,
+    rgba(218, 174, 91, 0.12),
+    rgba(218, 174, 91, 0.03)
+  );
+
+  border: 1px solid rgba(218, 174, 91, 0.4);
+
+  border-radius: 12px;
+
+  padding: 25px;
+  margin: 30px 0;
+
+  text-align: center;
+}
+
+.roast-card h2 {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.roast-card p {
+  color: #e2d7bd;
+  line-height: 2;
+  font-size: 13px;
+  white-space: pre-line;
+}
+
+.final-message {
+  color: #e6c786;
+
+  font-family: 'Cinzel', serif;
+
+  margin-top: 25px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 500px) {
+
+  .game-container {
+    padding: 35px 20px;
+    min-height: 550px;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+
+  #riddleText {
+    font-size: 15px;
+  }
+
+  .top-bar {
+    font-size: 9px;
+  }
+
+  .chest-wrapper {
+    width: 140px;
+    height: 140px;
+  }
+
+  .chest {
+    font-size: 80px;
+  }
+
+  .roast-card {
+    padding: 18px;
+  }
+
+}

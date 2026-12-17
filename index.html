@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>The Lost Treasure | Vibhan's Birthday</title>
+
+  <link rel="stylesheet" href="stylesheet.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="stars"></div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="game-container">
+
+    <!-- WELCOME SCREEN -->
+
+    <section id="welcomeScreen" class="screen active">
+
+      <div class="compass">✧</div>
+
+      <p class="eyebrow">A CLASSIFIED BIRTHDAY MISSION</p>
+
+      <h1>THE LOST<br><span>TREASURE</span></h1>
+
+      <p class="intro">
+        Welcome, Vibhan Chaurasiya!
+
+        After surviving school, exams and years of
+        questionable decisions, you've been selected
+        for one final mission.
+
+        Your birthday treasure awaits.
+      </p>
+
+      <div class="scroll-message">
+        LET'S SEE IF YOUR BRAIN STILL WORKS 💀
+      </div>
+
+      <button id="startBtn" class="main-btn">
+        ACCEPT THE MISSION ↗
+      </button>
+
+      <p class="small-note">
+        Warning: Intelligence is required. Good luck bro.
+      </p>
+
+    </section>
+
+
+    <!-- GAME SCREEN -->
+
+    <section id="gameScreen" class="screen">
+
+      <div class="top-bar">
+        <span>✧ TREASURE HUNT</span>
+        <span id="levelCounter">LEVEL 01 / 03</span>
+      </div>
+
+      <p class="player-name">
+        PLAYER: VIBHAN CHAURSIYA
+      </p>
+
+      <div class="progress-track">
+        <div id="progressBar"></div>
+      </div>
+
+      <div class="map-icon" id="mapIcon">🧭</div>
+
+      <p class="eyebrow" id="levelLabel">
+        THE ANCIENT FOREST
+      </p>
+
+      <h2 id="puzzleTitle">The First Mystery</h2>
+
+      <div class="puzzle-card">
+
+        <span class="riddle-label">
+          ✧ YOUR RIDDLE ✧
+        </span>
+
+        <p id="riddleText"></p>
+
+      </div>
+
+      <div class="answer-area">
+
+        <label for="answerInput">
+          ENTER YOUR ANSWER
+        </label>
+
+        <input
+          type="text"
+          id="answerInput"
+          placeholder="Your answer here..."
+          autocomplete="off"
+        >
+
+        <button id="submitBtn" class="main-btn">
+          UNLOCK THE CLUE
+        </button>
+
+        <p id="feedback" aria-live="polite"></p>
+
+      </div>
+
+      <button id="hintBtn" class="hint-btn">
+        💡 NEED A HINT?
+      </button>
+
+      <p id="hintText"></p>
+
+      <div class="level-dots">
+        <span class="dot current"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+
+    </section>
+
+
+    <!-- SUCCESS SCREEN -->
+
+    <section id="successScreen" class="screen">
+
+      <p class="eyebrow">FINAL MISSION COMPLETED</p>
+
+      <div class="chest-wrapper" id="chestWrapper">
+
+        <div class="chest-glow"></div>
+
+        <div class="chest" id="chest">
+          🎁
+        </div>
+
+      </div>
+
+      <h1>NOT BAD,<br><span>VIBHAN!</span></h1>
+
+      <p class="intro">
+        Honestly, we're surprised.
+
+        Three brain cells, two working hints,
+        and somehow you made it.
+
+        Your final treasure is waiting.
+      </p>
+
+      <button id="revealBtn" class="main-btn">
+        OPEN YOUR TREASURE 🎁
+      </button>
+
+      <p class="small-note">
+        Don't worry. This gift is better than your exam results.
+      </p>
+
+    </section>
+
+
+    <!-- FINAL VIDEO SCREEN -->
+
+    <section id="finalScreen" class="screen">
+
+      <div class="fireworks">
+        ✨ 🎉 ✨
+      </div>
+
+      <p class="eyebrow">
+        MISSION COMPLETE • TREASURE FOUND
+      </p>
+
+      <h1>HAPPY<br><span>BIRTHDAY BRO!</span></h1>
+
+      <p class="intro">
+        VIBHAN CHAURSIYA,
+
+        From school memories to all the stupid
+        things we've done together, life has
+        definitely been more entertaining with you.
+
+        You're getting older, but unfortunately
+        your maturity is still loading... 😂
+      </p>
+
+      <div class="video-container">
+
+        <video id="birthdayVideo" controls playsinline preload="metadata">
+
+          <source src="surprise.mp4" type="video/mp4">
+
+          Your browser does not support video playback.
+
+        </video>
+
+      </div>
+
+      <div class="roast-card">
+
+        <h2>ONE LAST THING 💀</h2>
+
+        <p>
+          Happy Birthday, BSDK!
+
+          May your bank balance increase,
+          your problems decrease,
+          and your brain finally receive
+          its software update.
+
+          Stay crazy, stay loyal, and never
+          become a boring adult.
+
+          Thanks for being my brother from
+          another mother.
+
+          LODA LOGE VOH BHIII BADA WALA!
+        </p>
+
+      </div>
+
+      <p class="final-message">
+        FRIENDSHIP LEVEL: Abhi maza aaega na bhidu 🏆
+      </p>
+
+    </section>
+
+  </main>
+
+  <script src="vibhan.js"></script>
+
+</body>
+</html>
